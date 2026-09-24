@@ -1,0 +1,93 @@
+@import "./base.css";
+@import "tailwindcss";
+@plugin "tailwindcss-debug-screens";
+
+@theme {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-surface: var(--color-surface);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-bright: var(--color-surface-bright);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-tertiary: var(--color-tertiary);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error-container: var(--color-on-error-container);
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-surface-variant: var(--color-surface-variant);
+
+  /* PRIMARY GRID UTILITY */
+  --grid-max-width: 920px;
+  --grid-half-width: calc(var(--grid-max-width) / 2);
+  --grid-viewport-anchor: 50vw;
+
+  /* Dynamic custom spacing calculation based on a 920px container core */
+  --spacing-grid-outside: calc(var(--grid-viewport-anchor) - var(--grid-half-width));
+
+  /* Aliasing max grid width */
+  --spacing-mgw: var(--grid-max-width);
+}
+
+@layer base {
+
+  /* Safe measure: Prevent horizontal scrollbars globally caused by bleeding edges */
+  html,
+  body {
+    /* overflow-x: hidden; */
+    width: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+
+    /* TODO: base font */
+    font-family: var(--font-sans, sans-serif);
+    color: var(--color-neutral-900);
+  }
+}
+
+@layer utilities {
+  .bg-graph-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center top;
+  }
+
+  .bg-layout-grid {
+    background-image: repeating-linear-gradient(to right,
+        rgba(239, 68, 68, 0.08),
+        /* Red bar starts (8% opacity) */
+        rgba(239, 68, 68, 0.08) calc((100% - (11 * 24px)) / 12),
+        /* Extends the width of exactly 1 column */
+        transparent calc((100% - (11 * 24px)) / 12),
+        /* Gap begins right after column width ends */
+        transparent calc(((100% - (11 * 24px)) / 12) + 24px)
+        /* Full step width (Column width + 24px gap) */
+      );
+    background-size: 100% 100%;
+    background-position: left top;
+  }
+}

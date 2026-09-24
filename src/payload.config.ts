@@ -1,0 +1,62 @@
+import { postgresAdapter } from "@payloadcms/db-postgres";
+import { sqliteAdapter } from "@payloadcms/db-sqlite";
+import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { s3Storage } from "@payloadcms/storage-s3";
+import path from "path";
+import { buildConfig } from "payload";
+import sharp from "sharp";
+import { fileURLToPath } from "url";
+
+import { env } from "@/lib/env";
+import { Media } from "@/payload/collections/Media";
+import { Users } from "@/payload/collections/users";
+
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+  },
+  collections: [Users, Media],
+  editor: lexicalEditor(),
+  secret: env.PAYLOAD_SECRET,
+  typescript: {
+    outputFile: path.resolve(dirname, "payload-types.ts"),
+  },
+  db:
+    env.NODE_ENV !== "production"
+      ? sqliteAdapter({
+          client: {
+            url: env.DATABASE_URL,
+          },
+        })
+      : postgresAdapter({
+          pool: {
+            connectionString: env.POSTGRES_URL,
+          },
+        }),
+  sharp,
+  plugins:
+    env.NODE_ENV === "production"
+      ? [
+          s3Storage({
+            collections: {
+              media: true,
+            },
+            bucket: env.S3_BUCKET,
+            config: {
+              credentials: {
+                accessKeyId: env.S3_ACCESS_KEY_ID,
+                secretAccessKey: env.S3_SECRET,
+              },
+              region: "auto",
+              endpoint: env.S3_ENDPOINT,
+            },
+          }),
+        ]
+      : [],
+});
