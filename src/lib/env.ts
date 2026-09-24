@@ -26,7 +26,7 @@ const serverSchema = z.object({
  * These must be prefixed with NEXT_PUBLIC_.
  */
 const clientSchema = z.object({
-  NEXT_PUBLIC_API_URL: z.url(),
+  NEXT_PUBLIC_URL: z.url(),
 });
 
 /**
@@ -35,7 +35,7 @@ const clientSchema = z.object({
  * because `process.env` is not a real object in the browser.
  */
 const clientEnv = {
-  NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+  NEXT_PUBLIC_URL: process.env.NEXT_PUBLIC_URL,
 };
 
 let serverEnv = {} as z.infer<typeof serverSchema>;

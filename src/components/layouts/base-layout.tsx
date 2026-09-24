@@ -1,6 +1,6 @@
 import { env } from "@/lib/env";
 import { GridVisualizer } from "./grid";
-import { Navbar } from "./site-header/navbar";
+import { Navbar } from "./site-header";
 
 interface BaseLayoutProps {
   children: React.ReactNode;
@@ -16,7 +16,8 @@ export default function BaseLayout({ children }: BaseLayoutProps) {
       {/*  Base Wrapper automatically fills the remaining height */}
       <main
         className={`${
-          env.NODE_ENV !== "production" ? "bg-graph-grid debug-screens" : ""
+          // env.NODE_ENV !== "production" ? "bg-graph-grid debug-screens" : ""
+          env.NODE_ENV !== "production" ? "debug-screens" : ""
         } mx-auto w-full max-w-6xl flex-1 py-6`}
       >
         {children}
