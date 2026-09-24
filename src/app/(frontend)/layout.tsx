@@ -29,7 +29,7 @@ export default async function RootLayout({
       className={`${anybody.variable} ${hankenGrotesk.variable} antialiased`}
       suppressHydrationWarning
     >
-      <body>
+      <body className="bg-background text-white">
         <BaseLayout>{children}</BaseLayout>
       </body>
     </html>
