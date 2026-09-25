@@ -9,7 +9,7 @@ interface BaseLayoutProps {
 export default function BaseLayout({ children }: BaseLayoutProps) {
   return (
     <div className="relative flex min-h-screen w-full flex-col">
-      <header className="sticky top-0 z-60 w-full p-4 shadow-md backdrop-blur-lg">
+      <header className="sticky top-0 z-60 w-full shadow-md backdrop-blur-lg">
         <Navbar />
       </header>
 

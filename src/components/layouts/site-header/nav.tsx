@@ -20,7 +20,7 @@ export const NavbarComponent = ({
   const navItems = data["nav-items"];
 
   return (
-    <nav className="mx-auto flex max-w-6xl items-center justify-between">
+    <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between">
       <div>
         <HeaderLogo
           logoType={logo.type || "text"}
