@@ -1,6 +1,7 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import { globalIgnores } from "eslint/config";
 // import { dirname } from "path";
 // import { fileURLToPath } from "url";
 // import { FlatCompat } from "@eslint/eslintrc";
@@ -40,7 +41,6 @@ const eslintConfig = [
     "build/**",
     "next-env.d.ts",
   ]),
-  // ...compat.extends("next/core-web-vitals", "next/typescript"),
 
   {
     rules: {
@@ -61,6 +61,7 @@ const eslintConfig = [
       ],
     },
   },
+
   {
     plugins: {
       "@typescript-eslint": tsPlugin,
@@ -75,6 +76,56 @@ const eslintConfig = [
               group: ["../../../**"],
               message:
                 "Please use absolute imports (`@/...`) instead of deeply nested relative paths.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // IMPORT RULES
+  {
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: {
+      parser: tsParser,
+    },
+    settings: {
+      "import/resolver": {
+        typescript: true,
+        node: true,
+      },
+    },
+    rules: {
+      "import/no-unresolved": "error",
+      "import/no-restricted-paths": [
+        "error",
+        {
+          zones: [
+            // disables cross-feature imports:
+            // eg. src/features/discussions should not import from src/features/comments, etc.
+            {
+              target: "./src/features/landing",
+              from: "./src/features",
+              except: ["./landing"],
+            },
+
+            // enforce unidirectional codebase:
+            // e.g. src/app can import from src/features but not the other way around
+            {
+              target: "./src/features",
+              from: "./src/app",
+            },
+
+            // e.g src/features and src/app can import from these shared modules but not the other way around
+            {
+              target: [
+                "./src/components",
+                "./src/hooks",
+                "./src/lib",
+                "./src/types",
+                "./src/utils",
+              ],
+              from: ["./src/features", "./src/app"],
             },
           ],
         },
