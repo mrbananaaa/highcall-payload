@@ -18,6 +18,11 @@ const serverSchema = z.object({
   S3_ACCESS_KEY_ID: z.string(),
   S3_SECRET: z.string(),
 
+  // EMAIL PROVIDER
+  RESEND_API_KEY: z.string(),
+  EMAIL_FROM_ADDRESS: z.email(),
+  EMAIL_FROM_NAME: z.string(),
+
   // Payload specific
   PAYLOAD_SECRET: z.base64({ error: "secret must be base64" }),
 });
@@ -69,6 +74,12 @@ export const env = {
   ...serverEnv,
   ...parsedClient.data,
 };
+
+env.NODE_ENV !== "production" &&
+  (() => {
+    console.log("Environment variables: ");
+    console.dir(env, { depth: null });
+  })();
 
 /**
  * This gives you TypeScript autocompletion if you accidentally use
