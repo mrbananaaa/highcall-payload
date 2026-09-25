@@ -67,6 +67,24 @@
   }
 }
 
+@layer components {
+  .hero-logo-text {
+    @apply font-display text-[65px] md:text-[160px] lg:text-[180px] leading-0 font-bold tracking-tighter 2xl:text-[290px];
+  }
+
+  /* Marque Row Text */
+  .marque-solid-text {
+    @apply font-display font-black text-5xl lg:text-6xl tracking-tighter text-white;
+  }
+
+  .marque-stroke-text {
+    @apply font-display font-black text-5xl lg:text-6xl tracking-tighter text-transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: var(--color-primary);
+  }
+}
+
 @layer utilities {
   .bg-graph-grid {
     background-image:

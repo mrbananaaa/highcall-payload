@@ -83,6 +83,38 @@ const eslintConfig = [
     },
   },
 
+  // Typescript import type rules
+  {
+    files: ["**/*.ts", "**/*.tsx"],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        project: true, // Tells ESLint to find the nearest tsconfig.json automatically
+      },
+    },
+    rules: {
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { prefer: "type-imports" },
+      ],
+    },
+  },
+  {
+    files: ["**/*.ts", "**/*.tsx"],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        project: true, // Tells ESLint to find the nearest tsconfig.json automatically
+      },
+    },
+    rules: {
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { prefer: "type-imports" },
+      ],
+    },
+  },
+
   // IMPORT RULES
   {
     files: ["**/*.{ts,tsx}"],

@@ -1,7 +1,8 @@
 import BaseLayout from "@/components/layouts/base-layout";
 import "@/styles/global.css";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
+import AppProvider from "./provider";
 
 const anybody = Anybody({
   subsets: ["latin"],
@@ -30,7 +31,9 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-background text-white">
-        <BaseLayout>{children}</BaseLayout>
+        <AppProvider>
+          <BaseLayout>{children}</BaseLayout>
+        </AppProvider>
       </body>
     </html>
   );

@@ -9,9 +9,14 @@ const dirname = path.dirname(__filename);
 
 const nextConfig: NextConfig = {
   images: {
+    dangerouslyAllowSVG: true,
+    qualities: [25, 50, 75, 100],
     localPatterns: [
       {
         pathname: "/api/media/file/**",
+      },
+      {
+        pathname: "/images/**",
       },
     ],
     remotePatterns: [

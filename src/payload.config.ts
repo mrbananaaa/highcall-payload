@@ -1,5 +1,4 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { resendAdapter } from "@payloadcms/email-resend";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
@@ -35,18 +34,14 @@ export default buildConfig({
     defaultFromName: env.EMAIL_FROM_NAME,
     apiKey: env.RESEND_API_KEY,
   }),
-  db:
-    env.NODE_ENV !== "production"
-      ? sqliteAdapter({
-          client: {
-            url: env.DATABASE_URL,
-          },
-        })
-      : postgresAdapter({
-          pool: {
-            connectionString: env.POSTGRES_URL,
-          },
-        }),
+  db: postgresAdapter({
+    pool: {
+      connectionString: env.POSTGRES_URL,
+      ssl: {
+        rejectUnauthorized: true,
+      },
+    },
+  }),
   sharp,
   plugins:
     env.NODE_ENV === "production"

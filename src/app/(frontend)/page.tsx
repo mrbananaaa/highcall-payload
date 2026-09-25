@@ -1,26 +1,26 @@
 import { GridCell, GridContainer } from "@/components/layouts/grid";
-import { ContactSection } from "@/features/landing/components/contact-section";
-import { GallerySection } from "@/features/landing/components/gallery-section";
-import { HeroSection } from "@/features/landing/components/hero-section";
-import { ProfileSection } from "@/features/landing/components/profile-section";
+import { ContactSection } from "@/features/landing/components/sections/contact-section";
+import { GallerySection } from "@/features/landing/components/sections/gallery-section";
+import { HeroSection } from "@/features/landing/components/sections/hero-section";
+import { ProfileSection } from "@/features/landing/components/sections/profile-section";
 
 export default function HomePage() {
   return (
-    <div className="min-h-225">
+    <div className="">
       <GridContainer>
-        <GridCell>
+        <GridCell id="hero" offset="both">
           <HeroSection />
         </GridCell>
 
-        <GridCell>
+        <GridCell id="profile" offset="both">
           <ProfileSection />
         </GridCell>
 
-        <GridCell>
+        <GridCell id="contact">
           <ContactSection />
         </GridCell>
 
-        <GridCell>
+        <GridCell id="gallery">
           <GallerySection />
         </GridCell>
       </GridContainer>

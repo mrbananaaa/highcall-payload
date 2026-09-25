@@ -28,6 +28,10 @@ export default function GridPage() {
 
       <GridCell offset="both" className="h-8 bg-blue-500" />
 
+      <GridCell offset="both" className="bg-emerald-800">
+        <h1>HELLO FULL</h1>
+      </GridCell>
+
       {/* 1. OVERFLOW TEXT CELL: Starts 2 columns in, but shifts left into the margin gutter */}
       <GridCell span={{ base: 4, sm: 8, lg: 10 }} offset="left">
         <h1 className="text-red-500">

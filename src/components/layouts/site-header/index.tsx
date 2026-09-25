@@ -1,25 +1,24 @@
 import { getPayloadClient } from "@/lib/payload";
+import type { Header as HeaderType } from "@/payload-types";
 import { Suspense } from "react";
 import { NavbarComponent } from "./nav";
-import { NavbarSkeleton } from "./navbar-skeleton";
+import { NavbarSkeleton } from "./nav-skeleton";
 
-// TODO: WRITE A NEXT_CACHE_KEY CONSTANTS
-// const getCachedHeader = async () => {
-//   "use cache";
-//   cacheTag("header");
-//   cacheLife("max");
-//
-//   const payload = await getPayloadClient();
-//   return await payload.findGlobal({
-//     slug: "header",
-//   });
-// };
+const getHeaderData = async () => {
+  try {
+    const payload = await getPayloadClient();
+    const headerData = await payload.findGlobal({
+      slug: "header",
+    });
+
+    return headerData;
+  } catch (e) {
+    return {} as HeaderType;
+  }
+};
 
 export const NavbarData = async () => {
-  const payload = await getPayloadClient();
-  const headerData = await payload.findGlobal({
-    slug: "header",
-  });
+  const headerData = await getHeaderData();
 
   return <NavbarComponent initialData={headerData} />;
 };

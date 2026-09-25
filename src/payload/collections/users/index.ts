@@ -1,4 +1,4 @@
-import { CollectionConfig } from "payload";
+import type { CollectionConfig } from "payload";
 import { admin, checkRole, editor, user } from "./access";
 import { protectRoles } from "./hooks";
 
