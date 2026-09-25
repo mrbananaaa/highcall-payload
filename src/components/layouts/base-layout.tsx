@@ -18,7 +18,7 @@ export default function BaseLayout({ children }: BaseLayoutProps) {
         className={`${
           // env.NODE_ENV !== "production" ? "bg-graph-grid debug-screens" : ""
           env.NODE_ENV !== "production" ? "debug-screens" : ""
-        } mx-auto w-full max-w-6xl flex-1 py-6`}
+        } mx-auto w-full max-w-6xl flex-1 py-2`}
       >
         {children}
       </main>
