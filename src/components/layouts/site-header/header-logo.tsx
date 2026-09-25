@@ -32,7 +32,7 @@ export const HeaderLogo = ({
     case "text":
     default:
       return (
-        <span className="text-xl font-bold tracking-tight">
+        <span className="font-display text-xl font-bold tracking-tight text-primary uppercase">
           {logoText || "HIGHCALL"}
         </span>
       );
