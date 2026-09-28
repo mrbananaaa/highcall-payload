@@ -1,8 +1,8 @@
 import type { CollectionConfig } from "payload";
 import { anyone, editor } from "../users/access";
 
-export const Places: CollectionConfig = {
-  slug: "places",
+export const Galleries: CollectionConfig = {
+  slug: "galleries",
   access: {
     read: anyone,
     create: editor,
@@ -13,6 +13,7 @@ export const Places: CollectionConfig = {
     useAsTitle: "title",
     defaultColumns: ["title"],
     description: "Tempat manggungnya mazz 🤙",
+    group: "Landing",
   },
   fields: [
     {

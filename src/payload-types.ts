@@ -72,7 +72,7 @@ export interface Config {
     images: Image;
     videos: Video;
     documents: Document;
-    places: Place;
+    galleries: Gallery;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -85,7 +85,7 @@ export interface Config {
     images: ImagesSelect<false> | ImagesSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
-    places: PlacesSelect<false> | PlacesSelect<true>;
+    galleries: GalleriesSelect<false> | GalleriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -278,9 +278,9 @@ export interface Document {
  * Tempat manggungnya mazz 🤙
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "places".
+ * via the `definition` "galleries".
  */
-export interface Place {
+export interface Gallery {
   id: number;
   /**
    * Nama tempat manggungnya mazzz 🤙
@@ -338,8 +338,8 @@ export interface PayloadLockedDocument {
         value: number | Document;
       } | null)
     | ({
-        relationTo: 'places';
-        value: number | Place;
+        relationTo: 'galleries';
+        value: number | Gallery;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -507,9 +507,9 @@ export interface DocumentsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "places_select".
+ * via the `definition` "galleries_select".
  */
-export interface PlacesSelect<T extends boolean = true> {
+export interface GalleriesSelect<T extends boolean = true> {
   title?: T;
   images?: T;
   updatedAt?: T;

@@ -27,7 +27,7 @@ export const getGalleryData = async () => {
   try {
     const payload = await getPayloadClient();
     const placesData = await payload.find({
-      collection: "places",
+      collection: "galleries",
       sort: "createdAt",
     });
 

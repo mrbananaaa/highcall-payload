@@ -42,3 +42,9 @@ export const IMGS = {
 export const getImages = (place: keyof typeof IMGS, idx: number) => {
   return `/images/${IMGS[place][idx]}`;
 };
+
+/*
+ * PAYLOAD CONSTANTS
+ * */
+
+export const PAYLOAD_SLUGS = {} as const;
