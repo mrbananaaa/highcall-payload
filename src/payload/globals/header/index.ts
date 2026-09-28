@@ -37,7 +37,7 @@ export const Header: GlobalConfig = {
         {
           name: "image",
           type: "upload",
-          relationTo: "media", // Points to your media collection
+          relationTo: "images", // Points to your media collection
           label: "Logo Image",
           required: true,
           admin: {

@@ -48,7 +48,7 @@ function Marquee({ text, reverse = false, speed = 20 }: MarqueeProps) {
       ref={containerRef}
       className="flex w-full overflow-hidden whitespace-nowrap select-none"
     >
-      <div ref={trackRef} className="flex gap-5">
+      <div ref={trackRef} className="flex gap-x-5">
         {Array.from({ length: 3 }, (_, i) => (
           <MarqueeText key={i} text={text} />
         ))}
@@ -59,11 +59,13 @@ function Marquee({ text, reverse = false, speed = 20 }: MarqueeProps) {
 
 function MarqueeText({ text }: { text: string }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-end gap-x-2">
       {text.split(" ").map((word, i) => (
         <span
           key={`${word}-${i}`}
-          className={i % 2 === 0 ? "marque-stroke-text" : "marque-solid-text"}
+          className={
+            i % 2 === 0 ? "marque-stroke-text -mb-1" : "marque-solid-text -mb-1"
+          }
         >
           {word}
         </span>

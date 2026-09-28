@@ -10,7 +10,7 @@ const dirname = path.dirname(__filename);
 const nextConfig: NextConfig = {
   images: {
     dangerouslyAllowSVG: true,
-    qualities: [25, 50, 75, 100],
+    qualities: [25, 50, 70, 75, 100],
     localPatterns: [
       {
         pathname: "/api/media/file/**",
@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "picsum.photos",
+      },
+      {
+        protocol: "https",
+        hostname: "pub-2867bd3a0e194e22bbafa60fd2e44f5f.r2.dev",
       },
     ],
   },
@@ -40,6 +44,9 @@ const nextConfig: NextConfig = {
     root: path.resolve(dirname),
   },
   allowedDevOrigins: ["dev.banana.com"],
+  logging: {
+    browserToTerminal: true,
+  },
 };
 
 export default withPayload(nextConfig, { devBundleServerPackages: false });

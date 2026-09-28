@@ -75,11 +75,11 @@ export const env = {
   ...parsedClient.data,
 };
 
-env.NODE_ENV !== "production" &&
-  (() => {
-    console.log("Environment variables: ");
-    console.dir(env, { depth: null });
-  })();
+// env.NODE_ENV !== "production" &&
+//   (() => {
+//     console.log("Environment variables: ");
+//     console.dir(env, { depth: null });
+//   })();
 
 /**
  * This gives you TypeScript autocompletion if you accidentally use

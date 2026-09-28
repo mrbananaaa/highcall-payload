@@ -19,7 +19,7 @@ export const HeaderLogo = ({
       return logoImage?.url ? (
         <div className="w-28">
           <Image
-            src={logoImage.url}
+            src={logoImage.url || ""}
             alt={logoImage.alt || "DJ Higcall Logo"}
             className="h-auto w-full object-contain"
             width={168}

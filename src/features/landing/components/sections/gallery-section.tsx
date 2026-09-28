@@ -1,3 +1,9 @@
-export const GallerySection = () => {
-  return <div>Gallery Section</div>;
+import { Gallery } from "../gallery";
+
+export const GallerySection = async () => {
+  return (
+    <div className="flex h-[80svh] w-full items-center justify-center">
+      <Gallery />
+    </div>
+  );
 };

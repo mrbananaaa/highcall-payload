@@ -4,10 +4,10 @@ import { cva, type VariantProps } from "class-variance-authority";
 const containerVariants = cva("", {
   variants: {
     space: {
-      none: "gap-0",
-      sm: "gap-4",
-      md: "gap-6",
-      lg: "gap-8",
+      none: "gap-y-0",
+      sm: "gap-y-4",
+      md: "gap-y-6",
+      lg: "gap-y-25",
     },
   },
   defaultVariants: {
@@ -35,7 +35,7 @@ export const GridContainer = ({
     >
       <div
         className={cn(
-          "w-ful grid h-full grid-cols-4 gap-6 sm:grid-cols-8 lg:grid-cols-12",
+          "grid h-full w-full grid-cols-4 gap-6 sm:grid-cols-8 lg:grid-cols-12",
           containerVariants({ space }),
         )}
       >

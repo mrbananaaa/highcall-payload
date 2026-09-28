@@ -137,7 +137,7 @@ export const GridCell = ({
         /* AUTOMATED INNER CONTENT LAYER: Snaps inside children elements to line up perfectly with the grid */
         /* <div className="mx-auto w-full max-w-mgw px-4 md:px-8">{children}</div> */
         // TODO: CREATE A FULL BLEED AND FULL BUT STILL RESPECT GRID
-        <div className="mx-auto w-full overflow-hidden md:p-4">{children}</div>
+        <div className="mx-auto w-full overflow-hidden p-4">{children}</div>
       ) : (
         children
       )}

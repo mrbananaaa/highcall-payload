@@ -74,11 +74,11 @@
 
   /* Marque Row Text */
   .marque-solid-text {
-    @apply font-display font-black text-5xl lg:text-6xl tracking-tighter text-white;
+    @apply font-display font-black text-5xl lg:text-6xl leading-none tracking-tighter text-white;
   }
 
   .marque-stroke-text {
-    @apply font-display font-black text-5xl lg:text-6xl tracking-tighter text-transparent;
+    @apply font-display font-black text-5xl lg:text-6xl leading-none tracking-tighter text-transparent;
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke-width: 1px;
     -webkit-text-stroke-color: var(--color-primary);
@@ -109,3 +109,17 @@
     background-position: left top;
   }
 }
+
+/* CAROUSEL */
+/* embla__viewport { */
+/*   overflow: hidden; */
+/* } */
+
+.embla__container {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* .embla__slide { */
+/*   flex: 0 0 100%; */
+/*   min-width: 0; */
+/* } */

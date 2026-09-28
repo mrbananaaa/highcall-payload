@@ -5,6 +5,7 @@ import { env } from "@/lib/env";
 import type { Header as HeaderType, Media } from "@/payload-types";
 import { useLivePreview } from "@payloadcms/live-preview-react";
 import Link from "next/link";
+import { GridCell, GridContainer } from "../grid";
 import { HeaderLogo } from "./header-logo";
 import { NavList } from "./nav-list";
 
@@ -20,33 +21,28 @@ export const NavbarComponent = ({
     serverURL: env.NEXT_PUBLIC_URL,
   });
 
-  // ERROR: WAYS TO SET DEFAULT VALUE
-  const logo = data.logo || {
-    type: "text",
-    text: "HIGHCALL",
-    image: { url: "", alt: "" },
-  };
-  const navItems = data["nav-items"];
-
   return (
-    <nav className="mx-auto flex h-20 items-center justify-between px-4 sm:px-0 md:max-w-3xl lg:max-w-6xl">
-      <Link onClick={() => scrollTo("#")} scroll={false} href="#">
-        <HeaderLogo
-          logoType={logo.type || "text"}
-          logoText={logo.text || ""}
-          logoImage={{
-            url: (logo.image as Media).url || "",
-            alt: (logo.image as Media).alt,
-          }}
-        />
-      </Link>
+    <GridContainer>
+      <GridCell offset="both">
+        <nav className="mx-auto flex items-center justify-center px-4 sm:px-0 md:justify-between">
+          <Link onClick={() => scrollTo("#")} scroll={false} href="#">
+            <HeaderLogo
+              logoType={data.logo.type || "text"}
+              logoText={data.logo.text || ""}
+              logoImage={{
+                url: (data.logo.image as Media).url || "",
+                alt: (data.logo.image as Media).alt || "",
+              }}
+            />
+          </Link>
 
-      <ul className="text-md hidden cursor-default gap-1.5 font-sans font-bold tracking-tight text-secondary uppercase md:flex">
-        {/* ERROR: BETTER WAYS TO SET DEFAULT VALUE */}
-        {data["nav-items"] && data["nav-items"].length > 0 && (
-          <NavList items={navItems} />
-        )}
-      </ul>
-    </nav>
+          <ul className="text-md hidden cursor-default gap-1.5 font-sans font-bold tracking-tight text-secondary uppercase md:flex">
+            <NavList items={data["nav-items"]} />
+          </ul>
+        </nav>
+      </GridCell>
+    </GridContainer>
   );
 };
+
+// <nav className="mx-auto flex h-20 max-w-xl items-center justify-between px-4 sm:px-0 md:max-w-3xl lg:max-w-6xl">

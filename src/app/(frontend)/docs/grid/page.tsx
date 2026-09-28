@@ -4,6 +4,40 @@ import Image from "next/image";
 export default function GridPage() {
   return (
     <GridContainer className="py-20">
+      <GridCell span={6}>
+        <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Iste fuga
+          animi magnam asperiores labore dolore earum aut eius! Sint impedit aut
+          recusandae ad labore, error delectus tempore? Dolorem in maiores
+          quisquam corrupti iusto sapiente iure fuga consectetur doloremque!
+          Aliquid sed velit tempora, optio sapiente suscipit incidunt sint
+          voluptatum ipsam perferendis assumenda omnis illum amet impedit soluta
+          quibusdam asperiores inventore nisi placeat eius! Perspiciatis harum
+          ipsum facere consequuntur maxime ducimus laborum? Saepe fugiat
+          doloribus alias aliquam quos tenetur provident optio aspernatur
+          consequuntur atque earum odio, cumque similique quia debitis harum
+          aliquid quisquam? Exercitationem blanditiis tempore sint provident,
+          sequi nobis facilis dolores.
+        </p>
+      </GridCell>
+
+      <GridCell span={6}>
+        <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Iste fuga
+          animi magnam asperiores labore dolore earum aut eius! Sint impedit aut
+          recusandae ad labore, error delectus tempore? Dolorem in maiores
+          quisquam corrupti iusto sapiente iure fuga consectetur doloremque!
+          Aliquid sed velit tempora, optio sapiente suscipit incidunt sint
+          voluptatum ipsam perferendis assumenda omnis illum amet impedit soluta
+          quibusdam asperiores inventore nisi placeat eius! Perspiciatis harum
+          ipsum facere consequuntur maxime ducimus laborum? Saepe fugiat
+          doloribus alias aliquam quos tenetur provident optio aspernatur
+          consequuntur atque earum odio, cumque similique quia debitis harum
+          aliquid quisquam? Exercitationem blanditiis tempore sint provident,
+          sequi nobis facilis dolores.
+        </p>
+      </GridCell>
+
       <GridCell className="">
         <h1>GRID WITH COMPONENT CONTAINER</h1>
       </GridCell>

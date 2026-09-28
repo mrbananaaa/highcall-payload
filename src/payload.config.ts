@@ -1,15 +1,19 @@
-import { postgresAdapter } from "@payloadcms/db-postgres";
-import { resendAdapter } from "@payloadcms/email-resend";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
-import { s3Storage } from "@payloadcms/storage-s3";
 import path from "path";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { fileURLToPath } from "url";
 
 import { env } from "@/lib/env";
+import { Documents } from "@/payload/collections/documents";
+import { Images } from "@/payload/collections/images";
 import { Media } from "@/payload/collections/Media";
+import { Places } from "@/payload/collections/places";
 import { Users } from "@/payload/collections/users";
+import { Videos } from "@/payload/collections/videos";
+import { dbAdapterConfig } from "@/payload/config/postgres-adapter";
+import { emailAdapterConfig } from "@/payload/config/resend-adapter";
+import { storageAdapterConfig } from "@/payload/config/s3-adapter";
 import { Header } from "@/payload/globals/header";
 
 const filename = fileURLToPath(import.meta.url);
@@ -22,44 +26,15 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Images, Videos, Documents, Places],
   globals: [Header],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
-  email: resendAdapter({
-    defaultFromAddress: env.EMAIL_FROM_ADDRESS,
-    defaultFromName: env.EMAIL_FROM_NAME,
-    apiKey: env.RESEND_API_KEY,
-  }),
-  db: postgresAdapter({
-    pool: {
-      connectionString: env.POSTGRES_URL,
-      ssl: {
-        rejectUnauthorized: true,
-      },
-    },
-  }),
+  email: emailAdapterConfig(),
+  db: dbAdapterConfig(),
   sharp,
-  plugins:
-    env.NODE_ENV === "production"
-      ? [
-          s3Storage({
-            collections: {
-              media: true,
-            },
-            bucket: env.S3_BUCKET,
-            config: {
-              credentials: {
-                accessKeyId: env.S3_ACCESS_KEY_ID,
-                secretAccessKey: env.S3_SECRET,
-              },
-              region: "auto",
-              endpoint: env.S3_ENDPOINT,
-            },
-          }),
-        ]
-      : [],
+  plugins: [storageAdapterConfig()],
 });

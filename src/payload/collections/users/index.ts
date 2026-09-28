@@ -1,6 +1,5 @@
 import type { CollectionConfig } from "payload";
 import { admin, checkRole, editor, user } from "./access";
-import { protectRoles } from "./hooks";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -63,6 +62,7 @@ export const Users: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeChange: [protectRoles],
+    // ERROR: ENABLE THIS ON PROD
+    // beforeChange: [protectRoles],
   },
 };
