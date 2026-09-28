@@ -1,7 +1,19 @@
 import { GridCell, GridContainer } from "@/components/layouts/grid";
+import { getPayloadClient } from "@/lib/payload";
+import { headers as getHeaders } from "next/headers";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 
-export default function GridPage() {
+export default async function GridPage() {
+  const payload = await getPayloadClient();
+  const headers = await getHeaders();
+
+  const { user } = await payload.auth({ headers });
+
+  if (!user) {
+    notFound();
+  }
+
   return (
     <GridContainer className="py-20">
       <GridCell span={6}>
