@@ -5,10 +5,10 @@ import { GalleryComponent } from "./gallery-component";
 import { GallerySkeleton } from "./gallery-skeleton";
 
 export const GalleryData = async () => {
-  const placesData = await getGalleryData();
+  const galleryData = await getGalleryData();
   await waitmebro(1000);
 
-  return <GalleryComponent places={placesData} />;
+  return <GalleryComponent galleries={galleryData} />;
 };
 
 export const Gallery = () => {

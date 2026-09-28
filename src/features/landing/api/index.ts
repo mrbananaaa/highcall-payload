@@ -1,6 +1,9 @@
 import { getPayloadClient } from "@/lib/payload";
 import { getRandomInt } from "@/lib/utils";
-import type { Image as ImageType, Place as Placetype } from "@/payload-types";
+import type {
+  Gallery as GalleryType,
+  Image as ImageType,
+} from "@/payload-types";
 
 export const getGalleryData = async () => {
   const time = new Date().toISOString();
@@ -14,7 +17,7 @@ export const getGalleryData = async () => {
     },
   ];
 
-  const defaultData: Placetype[] = [
+  const defaultData: GalleryType[] = [
     {
       id: getRandomInt(1, 100),
       title: "Default Place",
@@ -26,12 +29,12 @@ export const getGalleryData = async () => {
 
   try {
     const payload = await getPayloadClient();
-    const placesData = await payload.find({
+    const galleryData = await payload.find({
       collection: "galleries",
       sort: "createdAt",
     });
 
-    return placesData.docs;
+    return galleryData.docs;
   } catch (e) {
     return defaultData;
   }

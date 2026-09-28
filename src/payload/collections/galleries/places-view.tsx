@@ -1,5 +1,5 @@
 import { GridCell, GridContainer } from "@/components/layouts/grid";
-import type { Place as PlaceType } from "@/payload-types";
+import type { Gallery as GalleryType } from "@/payload-types";
 import type { ListViewServerProps } from "payload";
 
 // TODO: CUSTOMIZING DASHBOARD
@@ -13,7 +13,7 @@ export default async function PlacesCardView({
   }
 
   const { docs } = data;
-  console.log(docs as PlaceType);
+  console.log(docs as GalleryType);
 
   return (
     <div className="flex min-h-screen w-full flex-col">
