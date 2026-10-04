@@ -27,7 +27,7 @@ export const PlacePagination = ({
         <ChevronLeft />
       </button>
 
-      <div className="pt-0.5 font-display text-xl leading-0 font-bold tracking-wider">
+      <div className="pt-0.5 text-center font-display text-xl leading-[125%] font-bold tracking-wider">
         {currentPlaceTitle}
       </div>
 
